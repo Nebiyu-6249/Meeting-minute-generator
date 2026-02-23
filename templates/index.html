@@ -1,0 +1,94 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Meeting Minutes Generator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <!-- Tailwind via CDN for convenience -->
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50">
+    <div class="max-w-4xl mx-auto py-10 px-4">
+      <h1 class="text-3xl font-bold">Meeting Minutes Generator</h1>
+      <p class="text-slate-600 mt-2">
+        Upload an audio recording or paste a transcript to generate structured meeting minutes using the ChatGPT API.
+      </p>
+
+      <div class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Audio upload -->
+        <form class="bg-white p-6 rounded-xl shadow" action="/generate" method="post" enctype="multipart/form-data">
+          <h2 class="text-xl font-semibold mb-4">Option A: Upload audio</h2>
+
+          <label class="block text-sm font-medium text-slate-700">Audio file</label>
+          <input class="mt-1 block w-full" type="file" name="file" accept=".wav,.mp3,.m4a,.mp4,.mpeg,.webm" required />
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Meeting title (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="meeting_title" placeholder="Weekly Standup" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Meeting date (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="meeting_date" placeholder="YYYY-MM-DD" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Attendees (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="attendees" placeholder="Aisha, Omar, Fatima" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Output format</label>
+            <select class="mt-1 w-full border rounded px-3 py-2" name="output_format">
+              <option value="markdown">Markdown (preview)</option>
+              <option value="docx">DOCX (download)</option>
+            </select>
+          </div>
+
+          <button class="mt-6 w-full bg-slate-900 text-white rounded px-4 py-2 hover:bg-slate-800" type="submit">
+            Generate minutes
+          </button>
+        </form>
+
+        <!-- Paste transcript -->
+        <form class="bg-white p-6 rounded-xl shadow" action="/generate" method="post">
+          <h2 class="text-xl font-semibold mb-4">Option B: Paste transcript</h2>
+
+          <label class="block text-sm font-medium text-slate-700">Transcript</label>
+          <textarea class="mt-1 w-full border rounded px-3 py-2 h-48" name="transcript_text" placeholder="Paste the transcript here..." required></textarea>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Meeting title (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="meeting_title" placeholder="Weekly Standup" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Meeting date (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="meeting_date" placeholder="YYYY-MM-DD" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Attendees (optional)</label>
+            <input class="mt-1 w-full border rounded px-3 py-2" name="attendees" placeholder="Aisha, Omar, Fatima" />
+          </div>
+
+          <div class="mt-4">
+            <label class="block text-sm font-medium text-slate-700">Output format</label>
+            <select class="mt-1 w-full border rounded px-3 py-2" name="output_format">
+              <option value="markdown">Markdown (preview)</option>
+              <option value="docx">DOCX (download)</option>
+            </select>
+          </div>
+
+          <button class="mt-6 w-full bg-slate-900 text-white rounded px-4 py-2 hover:bg-slate-800" type="submit">
+            Generate minutes
+          </button>
+        </form>
+      </div>
+
+      <div class="mt-8 text-sm text-slate-600">
+        Tip: set <code class="bg-slate-200 px-1 rounded">OPENAI_API_KEY</code> in <code class="bg-slate-200 px-1 rounded">.env</code>.
+      </div>
+    </div>
+  </body>
+</html>

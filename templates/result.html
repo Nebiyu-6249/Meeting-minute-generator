@@ -1,0 +1,48 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <title>Meeting Minutes Generator - Result</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50">
+    <div class="max-w-4xl mx-auto py-10 px-4">
+      <a class="text-slate-600 hover:underline" href="/">&larr; Back</a>
+
+      <h1 class="text-3xl font-bold mt-4">Result</h1>
+
+      {% if error %}
+        <div class="mt-6 bg-red-50 border border-red-200 text-red-800 rounded p-4">
+          <div class="font-semibold">Error</div>
+          <div class="mt-1 whitespace-pre-wrap">{{ error }}</div>
+        </div>
+      {% else %}
+        {% if download_url %}
+          <div class="mt-6">
+            <a class="inline-block bg-emerald-600 text-white rounded px-4 py-2 hover:bg-emerald-500" href="{{ download_url }}">
+              Download DOCX
+            </a>
+          </div>
+        {% endif %}
+
+        <div class="mt-6 bg-white rounded-xl shadow p-6">
+          <h2 class="text-xl font-semibold">Meeting Minutes (formatted)</h2>
+          <div class="prose max-w-none mt-4">
+            {{ minutes_html | safe }}
+          </div>
+        </div>
+
+        <div class="mt-6 bg-white rounded-xl shadow p-6">
+          <h2 class="text-xl font-semibold">Meeting Minutes (markdown)</h2>
+          <pre class="mt-4 whitespace-pre-wrap text-sm bg-slate-900 text-slate-100 p-4 rounded">{{ minutes_markdown }}</pre>
+        </div>
+
+        <div class="mt-6 bg-white rounded-xl shadow p-6">
+          <h2 class="text-xl font-semibold">Transcript</h2>
+          <pre class="mt-4 whitespace-pre-wrap text-sm bg-slate-100 p-4 rounded">{{ transcript }}</pre>
+        </div>
+      {% endif %}
+    </div>
+  </body>
+</html>
